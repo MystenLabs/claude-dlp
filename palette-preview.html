@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Color Palette Preview</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0f172a; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 32px; }
+h1 { font-size: 20px; margin-bottom: 24px; font-weight: 600; }
+.palettes { display: flex; flex-direction: column; gap: 32px; }
+.palette { background: #1e293b; border-radius: 10px; padding: 20px; }
+.palette-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.palette-desc { font-size: 13px; color: #94a3b8; margin-bottom: 16px; }
+.swatches { display: flex; gap: 12px; margin-bottom: 16px; }
+.swatch { text-align: center; }
+.swatch-color { width: 64px; height: 64px; border-radius: 8px; margin-bottom: 6px; }
+.swatch-label { font-size: 11px; color: #94a3b8; }
+.swatch-hex { font-size: 10px; color: #64748b; font-family: monospace; }
+.demo { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.badge { padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; color: #fff; text-transform: uppercase; }
+.bar { height: 8px; border-radius: 4px; }
+.demo-row { background: #0f172a; border-radius: 6px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; flex: 1; border-left: 3px solid; }
+.demo-rows { display: flex; gap: 8px; margin-top: 12px; flex-direction: column; }
+.demo-text { color: #94a3b8; flex: 1; }
+.demo-time { color: #64748b; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Color Palette Options</h1>
+<div class="palettes">
+
+<div class="palette">
+  <div class="palette-name">A — Ember</div>
+  <div class="palette-desc">Warm, earthy. Like a campfire in a dark room.</div>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#d45d5d"></div><div class="swatch-label">Critical</div><div class="swatch-hex">#d45d5d</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#d4943a"></div><div class="swatch-label">High</div><div class="swatch-hex">#d4943a</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#b8963e"></div><div class="swatch-label">Medium</div><div class="swatch-hex">#b8963e</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#7a756f"></div><div class="swatch-label">Low</div><div class="swatch-hex">#7a756f</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#6b9e6b"></div><div class="swatch-label">Success</div><div class="swatch-hex">#6b9e6b</div></div>
+  </div>
+  <div class="demo">
+    <span class="badge" style="background:#d45d5d">critical</span>
+    <span class="badge" style="background:#d4943a">high</span>
+    <span class="badge" style="background:#b8963e">medium</span>
+    <span class="badge" style="background:#7a756f">low</span>
+  </div>
+  <div class="demo-rows">
+    <div class="demo-row" style="border-left-color:#d45d5d"><span class="badge" style="background:#d45d5d">critical</span><span class="demo-text">claude_file_uploaded</span><span class="demo-time">2m ago</span></div>
+    <div class="demo-row" style="border-left-color:#d4943a"><span class="badge" style="background:#d4943a">high</span><span class="demo-text">claude_project_sharing_updated</span><span class="demo-time">15m ago</span></div>
+    <div class="demo-row" style="border-left-color:#b8963e"><span class="badge" style="background:#b8963e">medium</span><span class="demo-text">claude_chat_created</span><span class="demo-time">1h ago</span></div>
+    <div class="demo-row" style="border-left-color:#7a756f"><span class="badge" style="background:#7a756f">low</span><span class="demo-text">sso_login_succeeded</span><span class="demo-time">3h ago</span></div>
+  </div>
+</div>
+
+<div class="palette">
+  <div class="palette-name">B — Arctic</div>
+  <div class="palette-desc">Cool, clinical. Like a monitoring station.</div>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#cf5c72"></div><div class="swatch-label">Critical</div><div class="swatch-hex">#cf5c72</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#c49052"></div><div class="swatch-label">High</div><div class="swatch-hex">#c49052</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#5a8fb8"></div><div class="swatch-label">Medium</div><div class="swatch-hex">#5a8fb8</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#7c8694"></div><div class="swatch-label">Low</div><div class="swatch-hex">#7c8694</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#5a9e8a"></div><div class="swatch-label">Success</div><div class="swatch-hex">#5a9e8a</div></div>
+  </div>
+  <div class="demo">
+    <span class="badge" style="background:#cf5c72">critical</span>
+    <span class="badge" style="background:#c49052">high</span>
+    <span class="badge" style="background:#5a8fb8">medium</span>
+    <span class="badge" style="background:#7c8694">low</span>
+  </div>
+  <div class="demo-rows">
+    <div class="demo-row" style="border-left-color:#cf5c72"><span class="badge" style="background:#cf5c72">critical</span><span class="demo-text">claude_file_uploaded</span><span class="demo-time">2m ago</span></div>
+    <div class="demo-row" style="border-left-color:#c49052"><span class="badge" style="background:#c49052">high</span><span class="demo-text">claude_project_sharing_updated</span><span class="demo-time">15m ago</span></div>
+    <div class="demo-row" style="border-left-color:#5a8fb8"><span class="badge" style="background:#5a8fb8">medium</span><span class="demo-text">claude_chat_created</span><span class="demo-time">1h ago</span></div>
+    <div class="demo-row" style="border-left-color:#7c8694"><span class="badge" style="background:#7c8694">low</span><span class="demo-text">sso_login_succeeded</span><span class="demo-time">3h ago</span></div>
+  </div>
+</div>
+
+<div class="palette">
+  <div class="palette-name">C — Neon Muted</div>
+  <div class="palette-desc">Modern, slightly more saturated but not vivid. Balanced energy.</div>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#e06468"></div><div class="swatch-label">Critical</div><div class="swatch-hex">#e06468</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#e0a84c"></div><div class="swatch-label">High</div><div class="swatch-hex">#e0a84c</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#6898d0"></div><div class="swatch-label">Medium</div><div class="swatch-hex">#6898d0</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#90897e"></div><div class="swatch-label">Low</div><div class="swatch-hex">#90897e</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#5cb88a"></div><div class="swatch-label">Success</div><div class="swatch-hex">#5cb88a</div></div>
+  </div>
+  <div class="demo">
+    <span class="badge" style="background:#e06468">critical</span>
+    <span class="badge" style="background:#e0a84c">high</span>
+    <span class="badge" style="background:#6898d0">medium</span>
+    <span class="badge" style="background:#90897e">low</span>
+  </div>
+  <div class="demo-rows">
+    <div class="demo-row" style="border-left-color:#e06468"><span class="badge" style="background:#e06468">critical</span><span class="demo-text">claude_file_uploaded</span><span class="demo-time">2m ago</span></div>
+    <div class="demo-row" style="border-left-color:#e0a84c"><span class="badge" style="background:#e0a84c">high</span><span class="demo-text">claude_project_sharing_updated</span><span class="demo-time">15m ago</span></div>
+    <div class="demo-row" style="border-left-color:#6898d0"><span class="badge" style="background:#6898d0">medium</span><span class="demo-text">claude_chat_created</span><span class="demo-time">1h ago</span></div>
+    <div class="demo-row" style="border-left-color:#90897e"><span class="badge" style="background:#90897e">low</span><span class="demo-text">sso_login_succeeded</span><span class="demo-time">3h ago</span></div>
+  </div>
+</div>
+
+<div class="palette">
+  <div class="palette-name">D — Monochrome Heat</div>
+  <div class="palette-desc">Single temperature gradient. Red heat fading to cool neutral.</div>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#c2544e"></div><div class="swatch-label">Critical</div><div class="swatch-hex">#c2544e</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#b07845"></div><div class="swatch-label">High</div><div class="swatch-hex">#b07845</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#7a8ba0"></div><div class="swatch-label">Medium</div><div class="swatch-hex">#7a8ba0</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#8c8886"></div><div class="swatch-label">Low</div><div class="swatch-hex">#8c8886</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#6a9a7a"></div><div class="swatch-label">Success</div><div class="swatch-hex">#6a9a7a</div></div>
+  </div>
+  <div class="demo">
+    <span class="badge" style="background:#c2544e">critical</span>
+    <span class="badge" style="background:#b07845">high</span>
+    <span class="badge" style="background:#7a8ba0">medium</span>
+    <span class="badge" style="background:#8c8886">low</span>
+  </div>
+  <div class="demo-rows">
+    <div class="demo-row" style="border-left-color:#c2544e"><span class="badge" style="background:#c2544e">critical</span><span class="demo-text">claude_file_uploaded</span><span class="demo-time">2m ago</span></div>
+    <div class="demo-row" style="border-left-color:#b07845"><span class="badge" style="background:#b07845">high</span><span class="demo-text">claude_project_sharing_updated</span><span class="demo-time">15m ago</span></div>
+    <div class="demo-row" style="border-left-color:#7a8ba0"><span class="badge" style="background:#7a8ba0">medium</span><span class="demo-text">claude_chat_created</span><span class="demo-time">1h ago</span></div>
+    <div class="demo-row" style="border-left-color:#8c8886"><span class="badge" style="background:#8c8886">low</span><span class="demo-text">sso_login_succeeded</span><span class="demo-time">3h ago</span></div>
+  </div>
+</div>
+
+<div class="palette">
+  <div class="palette-name">E — Jewel Tone</div>
+  <div class="palette-desc">Rich, desaturated jewels. Garnet, amber, sapphire, pewter.</div>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#b5485a"></div><div class="swatch-label">Critical</div><div class="swatch-hex">#b5485a</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#c08840"></div><div class="swatch-label">High</div><div class="swatch-hex">#c08840</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#5876a8"></div><div class="swatch-label">Medium</div><div class="swatch-hex">#5876a8</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#847e7a"></div><div class="swatch-label">Low</div><div class="swatch-hex">#847e7a</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#4d8f6e"></div><div class="swatch-label">Success</div><div class="swatch-hex">#4d8f6e</div></div>
+  </div>
+  <div class="demo">
+    <span class="badge" style="background:#b5485a">critical</span>
+    <span class="badge" style="background:#c08840">high</span>
+    <span class="badge" style="background:#5876a8">medium</span>
+    <span class="badge" style="background:#847e7a">low</span>
+  </div>
+  <div class="demo-rows">
+    <div class="demo-row" style="border-left-color:#b5485a"><span class="badge" style="background:#b5485a">critical</span><span class="demo-text">claude_file_uploaded</span><span class="demo-time">2m ago</span></div>
+    <div class="demo-row" style="border-left-color:#c08840"><span class="badge" style="background:#c08840">high</span><span class="demo-text">claude_project_sharing_updated</span><span class="demo-time">15m ago</span></div>
+    <div class="demo-row" style="border-left-color:#5876a8"><span class="badge" style="background:#5876a8">medium</span><span class="demo-text">claude_chat_created</span><span class="demo-time">1h ago</span></div>
+    <div class="demo-row" style="border-left-color:#847e7a"><span class="badge" style="background:#847e7a">low</span><span class="demo-text">sso_login_succeeded</span><span class="demo-time">3h ago</span></div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

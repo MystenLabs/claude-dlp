@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+.env.*
+test_credentials.json
+
+# macOS
+.DS_Store
+
+# Claude
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# Database
+*.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,762 @@
+/*
+ * Modern SaaS Theme — Clean, approachable, professional
+ * Inspired by Linear, Vercel, Stripe dashboards.
+ * Soft depth via layered shadows. Generous whitespace.
+ * Warm neutrals with a single accent color.
+ */
+
+:root[data-theme="saas"] {
+  /* Foreground — dark text on light */
+  --ink-primary: #1a1a2e;
+  --ink-secondary: #4a4a68;
+  --ink-tertiary: #7a7a96;
+  --ink-muted: #a0a0b8;
+
+  /* Background — light with subtle layering */
+  --surface-base: #f4f5f7;
+  --surface-100: #ffffff;
+  --surface-200: #ffffff;
+  --surface-300: #f0f1f3;
+  --surface-overlay: #ffffff;
+
+  /* Borders — light mode rgba */
+  --edge-default: rgba(0, 0, 0, 0.08);
+  --edge-subtle: rgba(0, 0, 0, 0.04);
+  --edge-strong: rgba(0, 0, 0, 0.14);
+  --edge-focus: rgba(139, 92, 246, 0.5);
+
+  /* Brand — violet accent */
+  --brand: #7c3aed;
+  --brand-hover: #6d28d9;
+  --brand-muted: rgba(124, 58, 237, 0.08);
+
+  /* Semantic — vivid on white */
+  --threat-critical: #dc2626;
+  --threat-critical-bg: rgba(220, 38, 38, 0.05);
+  --threat-high: #d97706;
+  --threat-high-bg: rgba(217, 119, 6, 0.05);
+  --threat-medium: #2563eb;
+  --threat-medium-bg: rgba(37, 99, 235, 0.04);
+  --threat-low: #6b7280;
+  --threat-low-bg: rgba(107, 114, 128, 0.04);
+  --clear: #059669;
+  --clear-bg: rgba(5, 150, 105, 0.05);
+
+  /* Control tokens */
+  --control-bg: rgba(0, 0, 0, 0.03);
+  --control-border: rgba(0, 0, 0, 0.1);
+  --control-hover: rgba(0, 0, 0, 0.05);
+
+  /* Shadows — layered for soft depth */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.04);
+  --shadow-lg:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 4px 16px rgba(0, 0, 0, 0.08),
+    0 16px 48px rgba(0, 0, 0, 0.06);
+
+  /* Spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Typography */
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-data: "JetBrains Mono", "SF Mono", monospace;
+
+  /* Radius — friendlier, rounder */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  --transition-fast: 150ms ease-out;
+  --transition-normal: 250ms ease-out;
+}
+
+/* ---- Base ---- */
+[data-theme="saas"] body {
+  font-family: var(--font-ui);
+  background: var(--surface-base);
+  color: var(--ink-primary);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+
+[data-theme="saas"] .app {
+  max-width: 1360px;
+  padding: var(--sp-6);
+}
+
+/* ---- Header ---- */
+[data-theme="saas"] .header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+[data-theme="saas"] .org-selector {
+  background: var(--surface-200);
+  color: var(--ink-primary);
+  border: 1px solid var(--edge-default);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-family: var(--font-ui);
+  transition: border-color var(--transition-fast);
+}
+
+[data-theme="saas"] .org-selector:focus {
+  border-color: var(--brand);
+  outline: none;
+}
+
+[data-theme="saas"] .theme-toggle {
+  background: var(--surface-200);
+  color: var(--ink-secondary);
+  border: 1px solid var(--edge-default);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+[data-theme="saas"] .theme-toggle:hover {
+  border-color: var(--edge-strong);
+  color: var(--ink-primary);
+}
+
+/* ---- Status bar ---- */
+[data-theme="saas"] .status-item {
+  font-size: 12px;
+}
+
+[data-theme="saas"] .status-name {
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+[data-theme="saas"] .status-dot.ok {
+  background: var(--clear);
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.35);
+}
+
+[data-theme="saas"] .status-dot.error {
+  background: var(--threat-critical);
+  box-shadow: 0 0 6px rgba(248, 113, 113, 0.35);
+}
+
+/* ---- Metric Cards — layered shadow depth ---- */
+[data-theme="saas"] .metric-cards {
+  gap: var(--sp-4);
+}
+
+[data-theme="saas"] .metric-card {
+  background: var(--surface-100);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--sp-5);
+  transition: box-shadow var(--transition-normal);
+}
+
+[data-theme="saas"] .metric-card:hover {
+  box-shadow: var(--shadow-md), 0 8px 16px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="saas"] .metric-value {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-feature-settings: "tnum";
+}
+
+[data-theme="saas"] .metric-label {
+  font-size: 13px;
+  color: var(--ink-tertiary);
+  margin-top: 4px;
+  font-weight: 450;
+}
+
+/* ---- Panels — soft shadow surfaces ---- */
+[data-theme="saas"] .panel {
+  background: var(--surface-100);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--sp-5);
+}
+
+[data-theme="saas"] .panel h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--sp-4);
+}
+
+[data-theme="saas"] .tz-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+/* ---- Feed header ---- */
+[data-theme="saas"] .feed-header h2 {
+  margin-bottom: 0;
+}
+
+/* ---- Filter buttons — pill style ---- */
+[data-theme="saas"] .filter-btn {
+  background: transparent;
+  color: var(--ink-tertiary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  padding: 5px 14px;
+  font-size: 12px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+[data-theme="saas"] .filter-btn:hover {
+  background: var(--control-hover);
+  color: var(--ink-secondary);
+}
+
+[data-theme="saas"] .filter-btn.active {
+  background: var(--brand-muted);
+  color: var(--brand-hover);
+  border-color: transparent;
+}
+
+[data-theme="saas"] .filter-label {
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Event rows — clean with hover lift ---- */
+[data-theme="saas"] .event-list {
+  gap: 6px;
+}
+
+[data-theme="saas"] .event-row {
+  background: var(--surface-base);
+  border: 1px solid var(--edge-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  gap: 10px;
+  transition: all var(--transition-fast);
+}
+
+[data-theme="saas"] .event-row.clickable:hover {
+  background: var(--surface-200);
+  border-color: var(--edge-default);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="saas"] .event-row.reviewed {
+  opacity: 0.35;
+}
+
+/* ---- Badges — rounded pill style ---- */
+[data-theme="saas"] .badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+}
+
+[data-theme="saas"] .event-type {
+  color: var(--ink-secondary);
+  font-size: 13px;
+}
+
+[data-theme="saas"] .event-actor {
+  color: var(--ink-tertiary);
+  font-size: 13px;
+}
+
+[data-theme="saas"] .event-time {
+  font-family: var(--font-data);
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-feature-settings: "tnum";
+}
+
+/* ---- Review button ---- */
+[data-theme="saas"] .review-btn {
+  background: transparent;
+  border: 1px solid var(--edge-default);
+  color: var(--ink-tertiary);
+  border-radius: var(--radius-full);
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+[data-theme="saas"] .review-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* ---- Org badge ---- */
+[data-theme="saas"] .org-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+/* ---- Findings icon ---- */
+[data-theme="saas"] .findings-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  border-radius: var(--radius-full);
+  background: var(--threat-critical);
+}
+
+/* ---- Actor link ---- */
+[data-theme="saas"] .actor-link {
+  color: var(--brand);
+}
+
+[data-theme="saas"] .actor-link:hover {
+  color: var(--brand-hover);
+}
+
+/* ---- Risk table ---- */
+[data-theme="saas"] .risk-table {
+  font-size: 13px;
+}
+
+[data-theme="saas"] .risk-table th {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 500;
+  border-bottom: 1px solid var(--edge-default);
+  padding: var(--sp-2) var(--sp-3);
+}
+
+[data-theme="saas"] .risk-table td {
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--edge-subtle);
+}
+
+[data-theme="saas"] .risk-table tr.clickable:hover {
+  background: var(--surface-200);
+}
+
+[data-theme="saas"] .risk-bar {
+  height: 6px;
+  border-radius: 3px;
+}
+
+[data-theme="saas"] .risk-bar-label {
+  font-family: var(--font-data);
+  font-size: 12px;
+  font-feature-settings: "tnum";
+}
+
+/* ---- Modal — premium feel ---- */
+[data-theme="saas"] .modal-backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+[data-theme="saas"] .modal {
+  background: var(--surface-200);
+  border: 1px solid var(--edge-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+[data-theme="saas"] .modal-header {
+  border-bottom: 1px solid var(--edge-subtle);
+  padding: var(--sp-5) var(--sp-6);
+}
+
+[data-theme="saas"] .modal-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+[data-theme="saas"] .modal-body {
+  padding: var(--sp-5) var(--sp-6);
+}
+
+[data-theme="saas"] .modal-section h4 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+[data-theme="saas"] .modal-row {
+  border-bottom: 1px solid var(--edge-subtle);
+  padding: 7px 0;
+}
+
+[data-theme="saas"] .modal-label {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+[data-theme="saas"] .modal-description {
+  background: var(--surface-base);
+  border: 1px solid var(--edge-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+[data-theme="saas"] .modal-json {
+  background: var(--surface-base);
+  border: 1px solid var(--edge-subtle);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-data);
+  font-size: 12px;
+  color: var(--ink-tertiary);
+}
+
+/* ---- Enriched findings ---- */
+[data-theme="saas"] .ef-category {
+  background: var(--surface-base);
+  border: 1px solid var(--edge-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+[data-theme="saas"] .ef-cat-header {
+  background: var(--threat-critical-bg);
+  border-bottom: 1px solid var(--edge-subtle);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+[data-theme="saas"] .ef-finding {
+  padding: 6px var(--sp-4);
+  border-bottom: 1px solid var(--edge-subtle);
+  font-size: 13px;
+}
+
+[data-theme="saas"] .ef-finding-name {
+  color: var(--ink-secondary);
+}
+
+[data-theme="saas"] .ef-confidence.high {
+  background: rgba(52, 211, 153, 0.1);
+  color: var(--clear);
+  border-radius: var(--radius-full);
+}
+
+[data-theme="saas"] .ef-confidence.standard {
+  background: rgba(107, 114, 128, 0.12);
+  color: var(--ink-tertiary);
+  border-radius: var(--radius-full);
+}
+
+[data-theme="saas"] .ef-highlight {
+  font-family: var(--font-data);
+  font-size: 11px;
+  background: var(--threat-critical-bg);
+  border: 1px solid rgba(248, 113, 113, 0.12);
+  color: var(--threat-critical);
+  border-radius: var(--radius-sm);
+}
+
+[data-theme="saas"] .ef-remediation {
+  font-size: 12px;
+  color: var(--ink-tertiary);
+  border-top: 1px solid var(--edge-subtle);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+/* ---- Scan alerts ---- */
+[data-theme="saas"] .scan-alert {
+  border-radius: var(--radius-sm);
+}
+
+[data-theme="saas"] .scan-alert-danger {
+  background: var(--threat-critical-bg);
+  border: 1px solid rgba(248, 113, 113, 0.12);
+}
+
+[data-theme="saas"] .scan-finding-tag {
+  background: rgba(248, 113, 113, 0.1);
+  border-radius: var(--radius-full);
+}
+
+[data-theme="saas"] .scan-alert-clean {
+  background: var(--clear-bg);
+  border: 1px solid rgba(52, 211, 153, 0.12);
+  color: var(--clear);
+}
+
+[data-theme="saas"] .scan-alert-none {
+  background: var(--surface-base);
+  border: 1px solid var(--edge-subtle);
+  color: var(--ink-muted);
+}
+
+/* ---- Actor context ---- */
+[data-theme="saas"] .actor-context {
+  background: var(--surface-base);
+  border: 1px solid var(--edge-subtle);
+  border-radius: var(--radius-sm);
+}
+
+[data-theme="saas"] .ac-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+}
+
+[data-theme="saas"] .ac-value.ac-flagged {
+  color: var(--threat-high);
+}
+
+[data-theme="saas"] .ac-label {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* ---- Risk breakdown ---- */
+[data-theme="saas"] .rb-bar {
+  background: var(--surface-base);
+  height: 6px;
+  border-radius: 3px;
+}
+
+[data-theme="saas"] .rb-base { background: var(--brand); border-radius: 3px; }
+[data-theme="saas"] .rb-boost { background: var(--threat-critical); }
+[data-theme="saas"] .rb-labels { font-size: 11px; }
+[data-theme="saas"] .rb-boost-label { color: var(--threat-critical); }
+
+/* ---- Custom time picker ---- */
+[data-theme="saas"] .datetime-input {
+  background: var(--surface-100);
+  border: 1px solid var(--edge-default);
+  color: var(--ink-primary);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color-scheme: light;
+}
+
+[data-theme="saas"] .datetime-input:focus {
+  border-color: var(--brand);
+}
+
+/* ---- Light mode overrides ---- */
+[data-theme="saas"] .modal-close {
+  color: var(--ink-tertiary);
+}
+
+[data-theme="saas"] .modal-close:hover {
+  color: var(--ink-primary);
+}
+
+[data-theme="saas"] .tag-clear {
+  color: var(--brand);
+}
+
+[data-theme="saas"] .modal-toggle {
+  color: var(--brand);
+}
+
+[data-theme="saas"] .modal-toggle:hover {
+  color: var(--brand-hover);
+}
+
+/* ---- Chart filter tag ---- */
+[data-theme="saas"] .chart-filter-tag {
+  background: var(--brand-muted);
+  border: 1px solid rgba(139, 92, 246, 0.15);
+  color: var(--brand-hover);
+  border-radius: var(--radius-full);
+  font-size: 12px;
+}
+
+/* ---- Pie chart ---- */
+[data-theme="saas"] .pie-label {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+[data-theme="saas"] .pie-count {
+  font-family: var(--font-data);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* ---- User profile ---- */
+[data-theme="saas"] .user-avatar {
+  background: var(--brand-muted);
+  color: var(--brand);
+  border: 1px solid var(--edge-default);
+}
+
+[data-theme="saas"] .user-profile-header {
+  background: var(--surface-300);
+}
+
+[data-theme="saas"] .user-score-circle {
+  background: var(--surface-100);
+}
+
+[data-theme="saas"] .user-profile-email {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+[data-theme="saas"] .user-score-circle {
+  font-feature-settings: "tnum";
+}
+
+[data-theme="saas"] .user-event-row {
+  background: var(--surface-base);
+  border: 1px solid var(--edge-subtle);
+  border-radius: var(--radius-sm);
+}
+
+[data-theme="saas"] .user-event-row.clickable:hover {
+  background: var(--surface-200);
+  border-color: var(--edge-default);
+}
+
+/* ---- Sidebar ---- */
+[data-theme="saas"] .sidebar-inner {
+  background: var(--surface-100);
+  border-right: 1px solid var(--edge-default);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="saas"] .sidebar-accent {
+  background: var(--brand);
+}
+
+[data-theme="saas"] .sidebar-brand {
+  color: var(--brand);
+}
+
+[data-theme="saas"] .sidebar-link {
+  color: var(--ink-tertiary);
+  border-radius: var(--radius-sm);
+}
+
+[data-theme="saas"] .sidebar-link:hover {
+  background: var(--control-hover);
+  color: var(--ink-secondary);
+}
+
+[data-theme="saas"] .sidebar-link.active {
+  background: var(--brand-muted);
+  color: var(--brand);
+}
+
+[data-theme="saas"] .sidebar-collapse-btn {
+  border-top: 1px solid var(--edge-default);
+  color: var(--ink-muted);
+}
+
+/* ---- Pages ---- */
+[data-theme="saas"] .header {
+  border-bottom: 1px solid var(--edge-default);
+  background: var(--surface-100);
+}
+
+[data-theme="saas"] .search-input {
+  background: var(--surface-300);
+  border: 1px solid var(--edge-default);
+  color: var(--ink-primary);
+  border-radius: var(--radius-sm);
+}
+
+[data-theme="saas"] .search-input:focus {
+  border-color: var(--brand);
+}
+
+[data-theme="saas"] .user-card {
+  background: var(--surface-100);
+  border: none;
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-md);
+}
+
+[data-theme="saas"] .user-card.clickable:hover {
+  box-shadow: var(--shadow-md), 0 6px 12px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="saas"] .user-card-avatar {
+  background: var(--brand-muted);
+  color: var(--brand);
+}
+
+[data-theme="saas"] .user-card-risk-bar-bg {
+  background: var(--surface-300);
+}
+
+[data-theme="saas"] .events-table th {
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--edge-default);
+  font-size: 12px;
+}
+
+[data-theme="saas"] .events-table td {
+  border-bottom: 1px solid var(--edge-subtle);
+}
+
+[data-theme="saas"] .events-table tr.clickable:hover {
+  background: var(--surface-300);
+}
+
+[data-theme="saas"] .type-selector {
+  background: var(--surface-300);
+  border: 1px solid var(--edge-default);
+  color: var(--ink-primary);
+  border-radius: var(--radius-sm);
+}
+
+[data-theme="saas"] .type-selector:focus {
+  border-color: var(--brand);
+}
+
+[data-theme="saas"] .findings-count {
+  background: var(--threat-critical);
+}
+
+/* ---- Scrollbar ---- */
+[data-theme="saas"] ::-webkit-scrollbar {
+  width: 6px;
+}
+
+[data-theme="saas"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-theme="saas"] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+}
+
+[data-theme="saas"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
